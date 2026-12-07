@@ -1,0 +1,74 @@
+[
+  {
+    "id": "mongo",
+    "name": "MongoDB CRUD",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "minutes": 15,
+    "description": "Create and query documents, update one field, and compare deleteOne with deleteMany."
+  },
+  {
+    "id": "indexes",
+    "name": "Compound indexes",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "minutes": 25,
+    "description": "Design a multi-field index and explain how field order affects supported queries."
+  },
+  {
+    "id": "aggregation",
+    "name": "Aggregation pipelines",
+    "category": "Databases",
+    "difficulty": "Intermediate",
+    "minutes": 25,
+    "description": "Group a set of orders and filter the result by applying $match and $group stages."
+  },
+  {
+    "id": "async",
+    "name": "Async programming",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "description": "Trace an async request and practice handling fulfillment, rejection, and cancellation."
+  },
+  {
+    "id": "testing",
+    "name": "Unit testing",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "minutes": 15,
+    "description": "Write a focused unit test for a pure function and choose a useful boundary case."
+  },
+  {
+    "id": "rest",
+    "name": "REST API clients",
+    "category": "Programming",
+    "difficulty": "Intermediate",
+    "minutes": 20,
+    "description": "Read an HTTP response, check its status, and expose errors to the caller."
+  },
+  {
+    "id": "metrics",
+    "name": "Classification metrics",
+    "category": "Machine Learning",
+    "difficulty": "Beginner",
+    "minutes": 18,
+    "description": "Calculate precision and recall from a confusion matrix and explain their trade-off."
+  },
+  {
+    "id": "filtering",
+    "name": "Collaborative filtering",
+    "category": "Machine Learning",
+    "difficulty": "Intermediate",
+    "minutes": 30,
+    "description": "Compare two learning resources using their interaction patterns and explain cold start."
+  },
+  {
+    "id": "overfit",
+    "name": "Overfitting",
+    "category": "Machine Learning",
+    "difficulty": "Beginner",
+    "minutes": 15,
+    "description": "Compare training and validation performance and recognize signs of poor generalization."
+  }
+]
