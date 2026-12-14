@@ -46,7 +46,7 @@ Features use the provider's public hooks and pass data and callbacks into their 
 
 ## Coursework materials
 
-- [Technical report](docs/QuizAlem-Assignment-1-Report.pdf)
+- [Technical report (PDF)](docs/QuizAlem-Assignment-1-Report.pdf) and [editable Word version](docs/QuizAlem-Assignment-1-Report.docx)
 - [System architecture diagram](docs/architecture.png)
 - [Six-minute demonstration and defense notes](docs/DEMO.md)
 
