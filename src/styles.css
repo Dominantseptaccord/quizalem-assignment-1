@@ -133,7 +133,14 @@ input, select { color: #263955; background: white; border: 1px solid #cad7e8; bo
 .sign-in-panel { max-width: 460px; width: 100%; padding: 32px; }
 .sign-in h1 { margin: 22px 0 8px; font-size: 2.12rem; letter-spacing: -.04em; }
 .sign-in p { color: var(--muted); line-height: 1.55; }
-.sign-in .button { margin: 22px 0 15px; width: 100%; }
+.sign-in form .button { margin: 8px 0 0; width: 100%; }
+.demo-accounts { display: flex; gap: 8px; margin-top: 14px; }
+.demo-accounts .button { flex: 1; }
+.admin-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
+.field textarea { font: inherit; color: #263955; border: 1px solid #cad7e8; border-radius: 8px; padding: 8px 10px; resize: vertical; }
+.notice-error { padding: 10px 16px; color: #9c273a; background: #fff0f2; }
+.sign-in .notice-error { margin-top: 10px; color: #9c273a; }
+.button:disabled { cursor: default; }
 @media (max-width: 1100px) {
   .layout { grid-template-columns: 196px minmax(0,1fr); }
   .topbar, .content { padding-inline: 24px; }
@@ -142,6 +149,7 @@ input, select { color: #263955; background: white; border: 1px solid #cad7e8; bo
   .stat .category-icon { width: 31px; height: 31px; }
 }
 @media (max-width: 880px) {
+  .admin-grid { grid-template-columns: 1fr; }
   .overview-grid { grid-template-columns: 1fr; }
   .stats, .library-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero-graphic { opacity: .5; }

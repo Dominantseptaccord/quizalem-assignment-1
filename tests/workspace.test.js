@@ -31,11 +31,14 @@ test('mock API exposes one deliberate failure and recovers with a real HTTP resp
   const api = createCatalogApi({
     failOnce: true,
     delay: 0,
-    fetcher: async () => { requests++; return Response.json(body); },
+    fetcher: async url => {
+      requests++;
+      return url.endsWith('?demo=error') ? new Response(null, { status: 503 }) : Response.json(body);
+    },
   });
   await assert.rejects(api.list(), /503/);
   assert.deepEqual(await api.list(), body);
-  assert.equal(requests, 1);
+  assert.equal(requests, 2);
 });
 
 test('catalog service rejects unsuccessful HTTP statuses', async () => {

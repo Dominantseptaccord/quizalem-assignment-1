@@ -11,13 +11,12 @@ export function createCatalogApi({
       await new Promise(resolve => setTimeout(resolve, delay));
       signal?.throwIfAborted();
 
-      if (shouldFail) {
-        shouldFail = false;
-        throw new Error('Demo service unavailable (HTTP 503).');
+      const endpoint = shouldFail ? `${url}?demo=error` : url;
+      shouldFail = false;
+      const response = await fetcher(endpoint, { signal });
+      if (!response.ok) {
+        throw Object.assign(new Error(`Catalog unavailable (HTTP ${response.status}).`), { status: response.status });
       }
-
-      const response = await fetcher(url, { signal });
-      if (!response.ok) throw new Error(`Catalog unavailable (HTTP ${response.status}).`);
       const items = await response.json();
       const valid = Array.isArray(items) && items.every(item =>
         item && ['id', 'name', 'description', 'category', 'difficulty'].every(

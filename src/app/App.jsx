@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Bell, BookOpen, CalendarCheck, ChevronDown, LayoutGrid, LogOut, Settings } from 'lucide-react';
-import { useWorkspace, useWorkspaceDispatch } from './WorkspaceProvider.jsx';
+import { useWorkspace } from './WorkspaceProvider.jsx';
 import { Overview } from '../features/overview/Overview.jsx';
 import { StudyPlan } from '../features/plan/StudyPlan.jsx';
 import { Library } from '../features/library/Library.jsx';
-import { Profile, SignIn } from '../features/profile/Profile.jsx';
+import { Profile } from '../features/profile/Profile.jsx';
 import { Brand } from '../shared/ui.jsx';
 
 const pages = {
@@ -19,10 +19,9 @@ function currentPage() {
   return Object.hasOwn(pages, key) ? key : 'overview';
 }
 
-export function App() {
+export function App({ onLogout, busy }) {
   const [page, setPage] = useState(currentPage);
-  const { signedIn, profile, plan } = useWorkspace();
-  const dispatch = useWorkspaceDispatch();
+  const { profile, plan } = useWorkspace();
 
   useEffect(() => {
     const navigate = () => {
@@ -32,8 +31,6 @@ export function App() {
     window.addEventListener('hashchange', navigate);
     return () => window.removeEventListener('hashchange', navigate);
   }, []);
-
-  if (!signedIn) return <SignIn onStart={() => dispatch({ type: 'session/start' })} />;
 
   const { title, Screen } = pages[page];
   const pending = plan.filter(item => item.status !== 'completed').length;
@@ -53,15 +50,13 @@ export function App() {
           </a>,
         )}
       </nav>
-      <button className="sign-out" onClick={() => {
-        if (window.location.hash !== '#overview') window.location.hash = 'overview';
-        dispatch({ type: 'session/end' });
-      }}><LogOut size={18} aria-hidden="true" /> Sign out</button>
+      <button className="sign-out" onClick={onLogout} disabled={busy}><LogOut size={18} aria-hidden="true" /> Sign out</button>
     </aside>
     <div className="workspace">
       <header className="topbar">
         <div className="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>{title}</strong></div>
         <div className="top-actions">
+          <span className="status">Student</span>
           <details className="notifications">
             <summary className="icon-button" aria-label="Notifications">
               <Bell size={19} aria-hidden="true" />

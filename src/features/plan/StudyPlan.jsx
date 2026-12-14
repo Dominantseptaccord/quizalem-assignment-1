@@ -18,13 +18,11 @@ export function StudyPlan() {
       plan={plan}
       filter={filter}
       onFilter={setFilter}
-      onStatus={(item, status) => {
-        dispatch({ type: 'plan/status', id: item.id, status });
-        announce(`${item.name} is now ${statuses[status].toLowerCase()}.`);
+      onStatus={async (item, status) => {
+        if (await dispatch({ type: 'plan/status', id: item.id, status })) announce(`${item.name} is now ${statuses[status].toLowerCase()}.`);
       }}
-      onRemove={item => {
-        dispatch({ type: 'plan/remove', id: item.id });
-        announce(`${item.name} removed from your study plan.`);
+      onRemove={async item => {
+        if (await dispatch({ type: 'plan/remove', id: item.id })) announce(`${item.name} removed from your study plan.`);
       }}
     />}</CatalogState>
     <p className="sr-only" role="status">{announcement}</p>

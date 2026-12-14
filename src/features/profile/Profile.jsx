@@ -3,14 +3,33 @@ import { ArrowRight } from 'lucide-react';
 import { useWorkspace, useWorkspaceDispatch } from '../../app/WorkspaceProvider.jsx';
 import { Brand, PageHeading } from '../../shared/ui.jsx';
 
-export function SignIn({ onStart }) {
+export function SignIn({ onLogin, busy, error }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+
+  function fill(account) {
+    setUsername(account);
+    setPassword('quizalem-demo');
+  }
+
   return <main className="sign-in">
     <section className="panel sign-in-panel">
       <Brand />
-      <h1>Study workspace</h1>
-      <p>Track your learning progress, plan practice, and discover QuizAlem materials.</p>
-      <button className="button primary" onClick={onStart}>Enter demo workspace <ArrowRight size={17} aria-hidden="true" /></button>
-      <p className="muted">The demo uses sample data and saves changes in this browser.</p>
+      <h1>Sign in to QuizAlem</h1>
+      <p className="muted">Choose a demo account to fill in its credentials.</p>
+      <div className="demo-accounts">
+        <button type="button" className="button secondary" onClick={() => fill('student')} disabled={busy}>Student demo</button>
+        <button type="button" className="button secondary" onClick={() => fill('admin')} disabled={busy}>Admin demo</button>
+      </div>
+      <form onSubmit={event => {
+        event.preventDefault();
+        onLogin({ username: username.trim(), password });
+      }}>
+        <label className="field">Username<input autoComplete="username" required value={username} onChange={event => setUsername(event.target.value)} /></label>
+        <label className="field">Password<input type="password" autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} /></label>
+        <button className="button primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} aria-hidden="true" /></button>
+        {error && <p className="notice-error" role="alert">{error}</p>}
+      </form>
     </section>
   </main>;
 }
@@ -22,15 +41,16 @@ export function Profile() {
   const [reminders, setReminders] = useState(profile.reminders);
   const [message, setMessage] = useState('');
 
-  function save(event) {
+  async function save(event) {
     event.preventDefault();
     if (!name.trim()) {
       setMessage('Enter a display name.');
       return;
     }
-    dispatch({ type: 'profile/save', profile: { name: name.trim(), reminders } });
-    setName(name.trim());
-    setMessage('Settings saved.');
+    if (await dispatch({ type: 'profile/save', profile: { name: name.trim(), reminders } })) {
+      setName(name.trim());
+      setMessage('Settings saved.');
+    }
   }
 
   return <>

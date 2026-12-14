@@ -20,9 +20,8 @@ export function Library() {
       category={category}
       onQuery={setQuery}
       onCategory={setCategory}
-      onAdd={item => {
-        dispatch({ type: 'plan/add', id: item.id });
-        announce(`${item.name} added to your study plan.`);
+      onAdd={async item => {
+        if (await dispatch({ type: 'plan/add', id: item.id })) announce(`${item.name} added to your study plan.`);
       }}
     />}</CatalogState>
     <p className="sr-only" role="status">{announcement}</p>

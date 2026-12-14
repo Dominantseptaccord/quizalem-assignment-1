@@ -32,6 +32,8 @@ export function restoreWorkspace(read) {
 
 export function reducer(state, action) {
   switch (action.type) {
+    case 'workspace/loaded':
+      return action.workspace;
     case 'session/start':
       return { ...state, signedIn: true };
     case 'session/end':
