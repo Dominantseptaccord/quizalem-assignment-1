@@ -13,24 +13,32 @@ export function SignIn({ onLogin, busy, error }) {
   }
 
   return <main className="sign-in">
-    <section className="panel sign-in-panel">
-      <Brand />
-      <h1>Sign in to QuizAlem</h1>
-      <p className="muted">Choose a demo account to fill in its credentials.</p>
-      <div className="demo-accounts">
-        <button type="button" className="button secondary" onClick={() => fill('student')} disabled={busy}>Student demo</button>
-        <button type="button" className="button secondary" onClick={() => fill('admin')} disabled={busy}>Admin demo</button>
-      </div>
-      <form onSubmit={event => {
-        event.preventDefault();
-        onLogin({ username: username.trim(), password });
-      }}>
-        <label className="field">Username<input autoComplete="username" required value={username} onChange={event => setUsername(event.target.value)} /></label>
-        <label className="field">Password<input type="password" autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} /></label>
-        <button className="button primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} aria-hidden="true" /></button>
-        {error && <p className="notice-error" role="alert">{error}</p>}
-      </form>
-    </section>
+    <div className="sign-in-shell">
+      <header className="sign-in-brand">
+        <Brand />
+        <div>
+          <h1>Study workspace</h1>
+          <p>Find practice materials, build a study plan, and track your progress.</p>
+        </div>
+      </header>
+      <section className="sign-in-panel" aria-labelledby="sign-in-title">
+        <h2 id="sign-in-title">Sign in</h2>
+        <p className="muted">Choose a demo account to fill in the form.</p>
+        <div className="demo-accounts">
+          <button type="button" className="button secondary" onClick={() => fill('student')} disabled={busy} aria-pressed={username === 'student'}>Student demo</button>
+          <button type="button" className="button secondary" onClick={() => fill('admin')} disabled={busy} aria-pressed={username === 'admin'}>Admin demo</button>
+        </div>
+        <form onSubmit={event => {
+          event.preventDefault();
+          onLogin({ username: username.trim(), password });
+        }}>
+          <label className="field">Username<input autoComplete="username" required value={username} onChange={event => setUsername(event.target.value)} /></label>
+          <label className="field">Password<input type="password" autoComplete="current-password" required value={password} onChange={event => setPassword(event.target.value)} /></label>
+          <button className="button primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} aria-hidden="true" /></button>
+          {error && <p className="notice-error" role="alert">{error}</p>}
+        </form>
+      </section>
+    </div>
   </main>;
 }
 

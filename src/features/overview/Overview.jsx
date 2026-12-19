@@ -1,7 +1,7 @@
-import { ArrowRight, BookOpen, CheckCircle2, CircleDot, Target } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useCatalog, useWorkspace } from '../../app/WorkspaceProvider.jsx';
 import { statuses, summarize } from '../../domain/workspace.js';
-import { CatalogState, CategoryIcon, PageHeading, categoryStyles } from '../../shared/ui.jsx';
+import { CatalogState, CategoryIcon, categoryStyles } from '../../shared/ui.jsx';
 
 export function Overview() {
   const { profile, plan } = useWorkspace();
@@ -11,33 +11,30 @@ export function Overview() {
 
 function OverviewView({ name, plan, summary, catalog }) {
   const stats = [
-    { label: 'Materials in plan', value: summary.total, note: 'Across all subjects', Icon: BookOpen, tone: 'indigo' },
-    { label: 'In progress', value: summary.active, note: 'Started materials', Icon: CircleDot, tone: 'violet' },
-    { label: 'Completed', value: summary.completed, note: 'Finished materials', Icon: CheckCircle2, tone: 'teal' },
-    { label: 'Completion rate', value: `${summary.progress}%`, note: 'Of materials in your plan', Icon: Target, tone: 'amber' },
+    { label: 'Materials in plan', value: summary.total },
+    { label: 'In progress', value: summary.active },
+    { label: 'Completed', value: summary.completed },
   ];
 
   return <>
-    <PageHeading title="Learning overview" description="Track your practice and decide what to study next." />
-    <section className="hero" aria-labelledby="hero-title">
-      <div>
-        <h2 id="hero-title">Welcome back, {name.split(/\s+/)[0]}.</h2>
-        <p>Your study plan has {summary.total - summary.completed} {summary.total - summary.completed === 1 ? 'material' : 'materials'} left to complete.</p>
-        <a className="button hero-button" href="#plan">Open study plan <ArrowRight size={17} aria-hidden="true" /></a>
-      </div>
-      <div className="hero-graphic" aria-hidden="true">
-        <div className="orbit orbit-outer"></div><div className="orbit orbit-inner"></div>
-        <span className="orbit-dot"></span><span className="orbit-dot orbit-dot-small"></span>
-        <div className="hero-emblem"><BookOpen size={62} strokeWidth={1.35} /></div>
+    <header className="page-heading overview-heading">
+      <div><h1>Learning overview</h1><p>Welcome back, {name.split(/\s+/)[0]}.</p></div>
+      <a className="button primary" href="#plan">Open study plan <ArrowRight size={17} aria-hidden="true" /></a>
+    </header>
+
+    <section className="stats" aria-label="Plan statistics">
+      <article className="progress-summary">
+        <h2>Completion rate</h2>
+        <strong>{summary.progress}%</strong>
+        <div className="progress-track" aria-hidden="true"><span style={{ width: `${summary.progress}%` }} /></div>
+        <p>{summary.completed} of {summary.total} materials completed</p>
+      </article>
+      <div className="plan-summary panel">
+        {stats.map(({ label, value }) => <article className="stat" key={label}>
+          <strong>{value}</strong><h2>{label}</h2>
+        </article>)}
       </div>
     </section>
-
-    <div className="stats" aria-label="Plan statistics">
-      {stats.map(({ label, value, note, Icon, tone }) => <article className="panel stat" key={label}>
-        <span className={`category-icon ${tone}`}><Icon aria-hidden="true" size={19} /></span>
-        <div><h2>{label}</h2><strong>{value}</strong><p>{note}</p></div>
-      </article>)}
-    </div>
 
     <CatalogState catalog={catalog}>{items => {
       const byId = new Map(items.map(item => [item.id, item]));

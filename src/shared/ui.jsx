@@ -1,4 +1,5 @@
 import { AlertCircle, BookOpen, CodeXml, Database, Network } from 'lucide-react';
+import brandMark from '../assets/brand.svg';
 
 export const categoryStyles = {
   Databases: { Icon: Database, tone: 'indigo' },
@@ -7,7 +8,7 @@ export const categoryStyles = {
 };
 
 export function Brand() {
-  return <div className="brand"><span className="brand-icon"><BookOpen size={20} aria-hidden="true" /></span><span>Quiz<span>Alem</span></span></div>;
+  return <div className="brand"><img src={brandMark} width="36" height="36" alt="" /><span>QuizAlem</span></div>;
 }
 
 export function CategoryIcon({ category }) {
